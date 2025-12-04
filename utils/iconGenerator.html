@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #667eea;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 10px;
+        }
+        .instruction {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LLM Translator Icon Generator</h1>
+        <p>This page generates placeholder icons. Right-click each canvas and save as PNG.</p>
+
+        <div>
+            <h3>16x16 Icon</h3>
+            <canvas id="icon16" width="16" height="16"></canvas>
+        </div>
+
+        <div>
+            <h3>48x48 Icon</h3>
+            <canvas id="icon48" width="48" height="48"></canvas>
+        </div>
+
+        <div>
+            <h3>128x128 Icon</h3>
+            <canvas id="icon128" width="128" height="128"></canvas>
+        </div>
+
+        <div class="instruction">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Right-click on each canvas above</li>
+                <li>Select "Save Image As..."</li>
+                <li>Save to the <code>assets/</code> folder as:
+                    <ul>
+                        <li>icon16.png</li>
+                        <li>icon48.png</li>
+                        <li>icon128.png</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+
+            // Draw rounded rectangle background
+            const radius = size * 0.2;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            // Draw translation icon (simplified)
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.05;
+
+            // Left part
+            const padding = size * 0.2;
+            const leftWidth = size * 0.35;
+            const topHeight = size * 0.25;
+
+            // Draw "A" for source language
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('A', size * 0.3, size * 0.5);
+
+            // Draw arrow
+            ctx.beginPath();
+            ctx.moveTo(size * 0.45, size * 0.5);
+            ctx.lineTo(size * 0.55, size * 0.5);
+            ctx.moveTo(size * 0.52, size * 0.45);
+            ctx.lineTo(size * 0.55, size * 0.5);
+            ctx.lineTo(size * 0.52, size * 0.55);
+            ctx.stroke();
+
+            // Draw "文" for target language
+            ctx.fillText('文', size * 0.72, size * 0.5);
+        }
+
+        // Generate all icons
+        drawIcon(document.getElementById('icon16'));
+        drawIcon(document.getElementById('icon48'));
+        drawIcon(document.getElementById('icon128'));
+    </script>
+</body>
+</html>
